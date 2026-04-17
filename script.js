@@ -62,18 +62,17 @@ function startQuiz() {
     const selectedTopics = Array.from(document.querySelectorAll('.topic-cb:checked')).map(cb => parseInt(cb.value));
     
     if (selectedTopics.length === 0) {
-        alert("Please select at least one topic to start.");
+        alert("Please select at least one file to start.");
         return;
     }
     
     const ranges = [
-        [0, 15],  // 0: Intro
-        [15, 30], // 1: Privacy
-        [30, 45], // 2: Security
-        [45, 60], // 3: IP
-        [60, 75], // 4: Algorithmic bias
-        [75, 90], // 5: AI
-        [90, 100] // 6: Social & Environmental
+        [0, 30],  // 0: Ethics 1 (Intro, Privacy)
+        [30, 45], // 1: Ethics 2 (Security)
+        [45, 60], // 2: Ethics 3 (IP)
+        [60, 75], // 3: Ethics 4 (Algorithmic bias)
+        [75, 90], // 4: Ethics 5 (AI)
+        [90, 100] // 5: Ethics 6 (Social)
     ];
     
     let filteredQuestions = [];

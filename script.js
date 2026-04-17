@@ -59,8 +59,31 @@ function showScreen(screenName) {
 
 // Quiz Flow
 function startQuiz() {
+    const selectedTopics = Array.from(document.querySelectorAll('.topic-cb:checked')).map(cb => parseInt(cb.value));
+    
+    if (selectedTopics.length === 0) {
+        alert("Please select at least one topic to start.");
+        return;
+    }
+    
+    const ranges = [
+        [0, 15],  // 0: Intro
+        [15, 30], // 1: Privacy
+        [30, 45], // 2: Security
+        [45, 60], // 3: IP
+        [60, 75], // 4: Algorithmic bias
+        [75, 90], // 5: AI
+        [90, 100] // 6: Social & Environmental
+    ];
+    
+    let filteredQuestions = [];
+    selectedTopics.forEach(topicIndex => {
+        const [start, end] = ranges[topicIndex];
+        filteredQuestions.push(...window.questionsData.slice(start, end));
+    });
+
     // We shuffle questions explicitly here, satisfying the user's request
-    quizQuestions = shuffleArray(window.questionsData).slice(0, 100); // just to ensure at most 100
+    quizQuestions = shuffleArray(filteredQuestions);
     
     currentQuestionIndex = 0;
     score = 0;
